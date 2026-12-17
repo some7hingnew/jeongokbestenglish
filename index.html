@@ -76,6 +76,8 @@ img{max-width:100%}
 .tb[aria-selected="true"]{background:#2B3265;color:#FFFFFF;font-weight:800;box-shadow:0 6px 16px rgba(22,35,63,0.2)}
 .tb:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #E8BD45;outline-offset:2px}
 .tp{width:100%;display:flex;justify-content:center}.tp[hidden]{display:none!important}
+.brand{-webkit-tap-highlight-color:transparent;transition:opacity .15s}.brand:active{opacity:.7}
+@media (max-width:640px){.ha .up,.ha .ln>span{animation:none!important}}
 </style>
 <script type="application/ld+json">
 {
@@ -243,7 +245,7 @@ img{max-width:100%}
 <header class="hdr" style="--ac: #2B3265; position: fixed; top: 0; left: 0; right: 0; z-index: 40; background: transparent; box-shadow: none; transition: background 0.3s, box-shadow 0.3s">
 <a class="nb" href="https://www.daangn.com/kr/local-profile/hujpdtqgvu14/" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 6px 16px; box-sizing: border-box; background: #E8BD45; color: #141B2D; text-decoration: none; font-size: 14px; line-height: 1.4; letter-spacing: -0.02em"><span style="flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 22px; padding: 0 10px 0 8px; box-sizing: border-box; border-radius: 999px; background: #141B2D; color: #E8BD45; font-size: 12px; font-weight: 800; line-height: 1; letter-spacing: 0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5v3a1 1 0 0 0 1 1h2.5L12 19V5L6.5 9.5H4a1 1 0 0 0-1 1z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg><span style="display: block; transform: translateY(-1px)">공지</span></span><span class="nbt" style="font-weight: 700; letter-spacing: -0.02em">휴원·일정 안내 등 최신 소식 보기</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-left: -4px"><path d="M9 6l6 6-6 6"></path></svg></a>
 <div class="hd" style="max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; justify-content: space-between">
-<a href="#top" style="display: flex; align-items: center; gap: 10px; font-family: 'Pretendard', 'Noto Sans KR', sans-serif; font-size: 19px; font-weight: 700; letter-spacing: -0.03em; color: #FFFFFF; text-decoration: none"><img src="/images/logo.png" alt="베스트영어 로고" width="40" height="40" style="width: 40px; height: 40px; display: block"><span>베스트영어 <span style="font-weight: 400; opacity: 0.85">공부방</span></span></a>
+<a href="/" class="brand" aria-label="베스트영어 공부방 처음으로" style="display: flex; align-items: center; gap: 10px; font-family: 'Pretendard', 'Noto Sans KR', sans-serif; font-size: 19px; font-weight: 700; letter-spacing: -0.03em; color: #FFFFFF; text-decoration: none"><img src="/images/logo.png" alt="베스트영어 로고" width="40" height="40" style="width: 40px; height: 40px; display: block"><span>베스트영어 <span style="font-weight: 400; opacity: 0.85">공부방</span></span></a>
 <nav style="display: flex; gap: 18px; font-size: 15px; font-weight: 500; letter-spacing: -0.02em">
 <a href="#teacher" style="color: #FFFFFF; text-decoration: none; padding: 6px 0">소개</a>
 <a href="#classes" style="color: #FFFFFF; text-decoration: none; padding: 6px 0">수업 안내</a>
@@ -563,6 +565,8 @@ img{max-width:100%}
   var h=document.querySelector('.hdr');
   function onScroll(){ if(h) h.classList.toggle('sc', window.scrollY>40); }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  var br=document.querySelector('.brand');
+  if(br) br.addEventListener('click', function(e){ if(window.scrollY>0){ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); if(location.hash) history.replaceState(null,'',location.pathname); } });
   var tabs=[].slice.call(document.querySelectorAll('.tb'));
   function pick(id, focus){
     tabs.forEach(function(b){ var on=b.getAttribute('data-tab')===id; b.setAttribute('aria-selected', on?'true':'false'); b.tabIndex=on?0:-1; if(on&&focus) b.focus(); });
